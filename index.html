@@ -1564,7 +1564,7 @@ function normalizeDiaryData(data){
 
 const diaryHour=3600000;
 function nextDiaryTime(now){
-  return now+Math.floor(rand(4*diaryHour,24*diaryHour));
+  return now+Math.floor(rand(4*diaryHour,48*diaryHour));
 }
 function updatePeerDiary(now){
   const {diary,diaryCards:cards}=state;
@@ -1575,13 +1575,13 @@ function updatePeerDiary(now){
     }
     return false;
   }
-  if(!diary.nextAt||diary.nextAt>now+24*diaryHour){
+  if(!diary.nextAt||diary.nextAt>now+48*diaryHour){
     diary.nextAt=nextDiaryTime(now);
     save();
     return false;
   }
   if(diary.nextAt>now)return false;
-  const count=Math.floor(rand(1,Math.min(20,cards.length)+1));
+  const count=Math.floor(rand(1,Math.min(10,cards.length)+1));
   const text=punctuatedParagraph(sampleItems(cards,count),['。','！','……'],['，','；','。','……']);
   diary.other.push({id:uid(),title:'',text,time:diary.nextAt});
   diary.nextAt=nextDiaryTime(now);
